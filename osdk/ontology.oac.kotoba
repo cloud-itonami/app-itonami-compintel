@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-compintel
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.compintelactoredge.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-compintel")
+  (:iri-base "https://itonami.cloud/ns/compintel-actor-edge#")
+
+  (class :compintel-actor-edge/CompIntelActorEdge
+    (:extends [:kotoba/Resource])
+    (:implements [:compintel-actor-edge/DomainGovernedArtifact])
+    (:primary-key :compintel-actor-edge/entityId)
+    (:required [:compintel-actor-edge/entityId :compintel-actor-edge/actorNsid :compintel-actor-edge/isicRev5Code :compintel-actor-edge/domainSlug :compintel-actor-edge/frozenAt :compintel-actor-edge/isLiveService :compintel-actor-edge/waveNumber])
+    (:invariant "An ActorEdgeDeclaration must carry exactly one isicRev5Code and one actorNsid; isLiveService must be false when the router host is absent fr")
+    (:meaning "governs"))
+
+  (class :compintel-actor-edge/AppviewArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:compintel-actor-edge/DomainGovernedArtifact])
+    (:primary-key :compintel-actor-edge/entityId)
+    (:required [:compintel-actor-edge/entityId :compintel-actor-edge/artifactId :compintel-actor-edge/buildToolchain :compintel-actor-edge/sourceEntryPath :compintel-actor-edge/deploymentTarget :compintel-actor-edge/lastModified :compintel-actor-edge/isActive])
+    (:invariant "An AppviewBuildProvenance must record the buildToolchain and sourceEntryPath; isActive must be false if the artifact is not wired into the c")
+    (:meaning "governs"))
+
+  (class :compintel-actor-edge/McpRelayHandler
+    (:extends [:kotoba/Resource])
+    (:implements [:compintel-actor-edge/DomainGovernedArtifact])
+    (:primary-key :compintel-actor-edge/entityId)
+    (:required [:compintel-actor-edge/entityId :compintel-actor-edge/relayPath :compintel-actor-edge/protocolVersion :compintel-actor-edge/routerHost :compintel-actor-edge/isWired :compintel-actor-edge/salvagedAt :compintel-actor-edge/requestCount])
+    (:invariant "An McpRelayRetirement must set isWired to false and record a salvagedAt timestamp; the routerHost must be documented even when absent from D")
+    (:meaning "governs"))
+
+  (class :compintel-actor-edge/BpmnProcessDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:compintel-actor-edge/DomainGovernedArtifact])
+    (:primary-key :compintel-actor-edge/entityId)
+    (:required [:compintel-actor-edge/entityId :compintel-actor-edge/processKey :compintel-actor-edge/processName :compintel-actor-edge/contractPath :compintel-actor-edge/fileSizeBytes :compintel-actor-edge/isPresentInRepo :compintel-actor-edge/lastSynced])
+    (:invariant "A BpmnProcessPresence must record isPresentInRepo; when false, the contractPath must reference the upstream repository location.")
+    (:meaning "governs"))
+
+  (class :compintel-actor-edge/IsicClassification
+    (:extends [:kotoba/Resource])
+    (:implements [:compintel-actor-edge/DomainGovernedArtifact])
+    (:primary-key :compintel-actor-edge/entityId)
+    (:required [:compintel-actor-edge/entityId :compintel-actor-edge/classificationCode :compintel-actor-edge/classificationLabel :compintel-actor-edge/domainSlug :compintel-actor-edge/catalogEntryId :compintel-actor-edge/isVerified :compintel-actor-edge/verifiedAt])
+    (:invariant "An IsicCatalogEntry must have isVerified true and a verifiedAt timestamp; the classificationCode must match the ISIC Rev.5 structure table.")
+    (:meaning "governs"))
+
+  (class :compintel-actor-edge/MigrationWave
+    (:extends [:kotoba/Resource])
+    (:implements [:compintel-actor-edge/DomainGovernedArtifact])
+    (:primary-key :compintel-actor-edge/entityId)
+    (:required [:compintel-actor-edge/entityId :compintel-actor-edge/waveNumber :compintel-actor-edge/migrationDate :compintel-actor-edge/fromStack :compintel-actor-edge/toStack :compintel-actor-edge/salvagedComponents :compintel-actor-edge/isComplete])
+    (:invariant "A MigrationWaveCompletion must have isComplete true; salvagedComponents must be >= 0 and the migrationDate must precede the current timestam")
+    (:meaning "governs"))
+
+  (relation :compintel-actor-edge/actorEdgeHasAppview
+    (:from :compintel-actor-edge/CompIntelActorEdge)
+    (:to :compintel-actor-edge/AppviewArtifact)
+    (:foreign-key :compintel-actor-edge/entityId))
+
+  (relation :compintel-actor-edge/actorEdgeHasBpmnProcess
+    (:from :compintel-actor-edge/CompIntelActorEdge)
+    (:to :compintel-actor-edge/BpmnProcessDefinition)
+    (:foreign-key :compintel-actor-edge/entityId))
+
+  (relation :compintel-actor-edge/actorEdgeHasIsicClassification
+    (:from :compintel-actor-edge/CompIntelActorEdge)
+    (:to :compintel-actor-edge/IsicClassification)
+    (:foreign-key :compintel-actor-edge/entityId))
+
+  (relation :compintel-actor-edge/appviewHasRelayHandler
+    (:from :compintel-actor-edge/AppviewArtifact)
+    (:to :compintel-actor-edge/McpRelayHandler)
+    (:foreign-key :compintel-actor-edge/entityId))
+
+  (relation :compintel-actor-edge/migrationWaveCoversActorEdge
+    (:from :compintel-actor-edge/MigrationWave)
+    (:to :compintel-actor-edge/CompIntelActorEdge)
+    (:foreign-key :compintel-actor-edge/entityId))
+
+  (action :compintel-actor-edge/register-actor-edge
+    (:target :compintel-actor-edge/CompIntelActorEdge)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new competitive intelligence actor edge artifact with its NSID, ISIC classification, and domain slug."))
+
+  (action :compintel-actor-edge/retire-relay-handler
+    (:target :compintel-actor-edge/McpRelayHandler)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an MCP relay handler as retired and unconnected, recording the salvage timestamp."))
+
+  (action :compintel-actor-edge/verify-isic-classification
+    (:target :compintel-actor-edge/IsicClassification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verify an ISIC Rev.5 classification against the authoritative structure table and record the verification timestamp."))
+
+  (action :compintel-actor-edge/complete-migration-wave
+    (:target :compintel-actor-edge/MigrationWave)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a migration wave as complete, recording the count of salvaged components and final timestamp."))
+
+  (action :compintel-actor-edge/deactivate-appview-artifact
+    (:target :compintel-actor-edge/AppviewArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deactivate an appview artifact when it is no longer wired into the runtime, recording the deactivation."))
+
+)
