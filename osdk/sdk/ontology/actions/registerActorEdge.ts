@@ -17,16 +17,22 @@ export namespace registerActorEdge {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    domainSlug: {
-      displayName: 'DomainSlug';
+    edgeMode: {
+      displayName: 'EdgeMode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     egressPermitted: {
@@ -47,29 +53,41 @@ export namespace registerActorEdge {
       nullable: false;
       type: 'string';
     };
-    frozenAt: {
-      displayName: 'FrozenAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isicRev5Code: {
-      displayName: 'IsicRev5Code';
+    hostDomain: {
+      displayName: 'HostDomain';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isLiveService: {
-      displayName: 'IsLiveService';
+    isOperational: {
+      displayName: 'IsOperational';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,23 +101,19 @@ export namespace registerActorEdge {
       nullable: false;
       type: 'string';
     };
-    waveNumber: {
-      displayName: 'WaveNumber';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
   };
 
   /**
-   * Register a new competitive intelligence actor edge artifact with its NSID, ISIC classification, and domain slug.
+   * Registers a new competitive-intelligence actor edge with its NSID and host domain.
    */
   export interface Params {
     readonly actorNsid: ActionParam.PrimitiveType<'string'>;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly domainSlug: ActionParam.PrimitiveType<'string'>;
+    readonly edgeMode?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,25 +121,27 @@ export namespace registerActorEdge {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly frozenAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isicRev5Code: ActionParam.PrimitiveType<'string'>;
+    readonly hostDomain: ActionParam.PrimitiveType<'string'>;
 
-    readonly isLiveService?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isOperational: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly waveNumber?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new competitive intelligence actor edge artifact with its NSID, ISIC classification, and domain slug.
+     * Registers a new competitive-intelligence actor edge with its NSID and host domain.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerActorEdge.Params,
@@ -140,30 +156,32 @@ export namespace registerActorEdge {
 }
 
 /**
- * Register a new competitive intelligence actor edge artifact with its NSID, ISIC classification, and domain slug.
+ * Registers a new competitive-intelligence actor edge with its NSID and host domain.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} actorNsid
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} domainSlug
+ * @param {ActionParam.PrimitiveType<"string">} [edgeMode]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [frozenAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} isicRev5Code
- * @param {ActionParam.PrimitiveType<"boolean">} [isLiveService]
+ * @param {ActionParam.PrimitiveType<"string">} hostDomain
+ * @param {ActionParam.PrimitiveType<"boolean">} isOperational
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [waveNumber]
  */
 export interface registerActorEdge extends ActionDefinition<registerActorEdge.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerActorEdge';
-    description: 'Register a new competitive intelligence actor edge artifact with its NSID, ISIC classification, and domain slug.';
+    description: 'Registers a new competitive-intelligence actor edge with its NSID and host domain.';
     displayName: 'Register Actor Edge';
     modifiedEntities: {
       CompIntelActorEdge: {

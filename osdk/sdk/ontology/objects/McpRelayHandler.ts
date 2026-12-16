@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AppviewArtifact } from './AppviewArtifact.js';
+import type { CompIntelActorEdge } from './CompIntelActorEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +17,33 @@ import type {
 
 export namespace McpRelayHandler {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'handlerPath'
     | 'isWired'
-    | 'protocolVersion'
-    | 'relayPath'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'requestCount'
-    | 'routerHost'
-    | 'salvagedAt'
+    | 'retiredAt'
+    | 'targetRouterUrl'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly appview: $SingleLinkAccessor<AppviewArtifact>;
+    readonly routingEdge: $SingleLinkAccessor<CompIntelActorEdge>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,21 +77,27 @@ export namespace McpRelayHandler {
     /**
      *   property status: active
      *
+     *   display name: 'HandlerPath'
+     */
+    readonly handlerPath: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IsWired'
      */
     readonly isWired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProtocolVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly protocolVersion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelayPath'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly relayPath: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +107,15 @@ export namespace McpRelayHandler {
     /**
      *   property status: active
      *
-     *   display name: 'RouterHost'
+     *   display name: 'RetiredAt'
      */
-    readonly routerHost: $PropType['string'] | undefined;
+    readonly retiredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SalvagedAt'
+     *   display name: 'TargetRouterUrl'
      */
-    readonly salvagedAt: $PropType['timestamp'] | undefined;
+    readonly targetRouterUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface McpRelayHandler extends $ObjectTypeDefinition {
     strictProps: McpRelayHandler.StrictProps;
     requiredProps: 'entityId';
     apiName: 'McpRelayHandler';
-    description: 'The JSON-RPC relay handler that forwarded POST /xrpc/<nsid> requests as MCP tools/call invocations, now retired and unconnected.';
+    description: 'A handler that forwards JSON-RPC tools/call requests to an MCP router endpoint.';
     displayName: 'MCP Relay Handler';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,24 @@ export interface McpRelayHandler extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appview: $ObjectMetadata.Link<AppviewArtifact, false>;
+      routingEdge: $ObjectMetadata.Link<CompIntelActorEdge, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,21 +218,27 @@ export interface McpRelayHandler extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'HandlerPath'
+       */
+      handlerPath: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IsWired'
        */
       isWired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProtocolVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      protocolVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelayPath'
+       *   display name: 'RepositoryAnchorId'
        */
-      relayPath: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +248,15 @@ export interface McpRelayHandler extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RouterHost'
+       *   display name: 'RetiredAt'
        */
-      routerHost: $PropertyDef<'string', 'nullable', 'single'>;
+      retiredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SalvagedAt'
+       *   display name: 'TargetRouterUrl'
        */
-      salvagedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetRouterUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

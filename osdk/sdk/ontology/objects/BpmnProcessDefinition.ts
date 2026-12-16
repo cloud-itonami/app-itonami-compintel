@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CompIntelActorEdge } from './CompIntelActorEdge.js';
+import type { AppviewArtifact } from './AppviewArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +17,45 @@ import type {
 
 export namespace BpmnProcessDefinition {
   export type PropertyKeys =
-    | 'contractPath'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deployedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fileSizeBytes'
     | 'governanceStatus'
-    | 'isPresentInRepo'
-    | 'lastSynced'
-    | 'processKey'
-    | 'processName'
+    | 'isDeployed'
+    | 'namespace'
+    | 'ontologyVerificationState'
+    | 'processId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'version';
 
   export interface Links {
-    readonly actorEdge: $SingleLinkAccessor<CompIntelActorEdge>;
+    readonly governedArtifact: $SingleLinkAccessor<AppviewArtifact>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContractPath'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contractPath: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeployedAt'
+     */
+    readonly deployedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +77,39 @@ export namespace BpmnProcessDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'FileSizeBytes'
-     */
-    readonly fileSizeBytes: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPresentInRepo'
+     *   display name: 'IsDeployed'
      */
-    readonly isPresentInRepo: $PropType['boolean'] | undefined;
+    readonly isDeployed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSynced'
+     *   display name: 'Namespace'
      */
-    readonly lastSynced: $PropType['timestamp'] | undefined;
+    readonly namespace: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcessKey'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly processKey: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcessName'
+     *   display name: 'ProcessId'
      */
-    readonly processName: $PropType['string'] | undefined;
+    readonly processId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,6 +122,12 @@ export namespace BpmnProcessDefinition {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Version'
+     */
+    readonly version: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +158,7 @@ export interface BpmnProcessDefinition extends $ObjectTypeDefinition {
     strictProps: BpmnProcessDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BpmnProcessDefinition';
-    description: 'A BPMN process definition artifact from the contracts repository, tracking competitor monitoring workflows.';
+    description: 'A BPMN process definition governing the lifecycle of an actor edge artifact.';
     displayName: 'BPMN Process Definition';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface BpmnProcessDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actorEdge: $ObjectMetadata.Link<CompIntelActorEdge, false>;
+      governedArtifact: $ObjectMetadata.Link<AppviewArtifact, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +182,21 @@ export interface BpmnProcessDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContractPath'
+       *   display name: 'CanonicalTargetId'
        */
-      contractPath: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeployedAt'
+       */
+      deployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +218,39 @@ export interface BpmnProcessDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FileSizeBytes'
-       */
-      fileSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPresentInRepo'
+       *   display name: 'IsDeployed'
        */
-      isPresentInRepo: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDeployed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSynced'
+       *   display name: 'Namespace'
        */
-      lastSynced: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      namespace: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcessKey'
+       *   display name: 'OntologyVerificationState'
        */
-      processKey: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcessName'
+       *   display name: 'ProcessId'
        */
-      processName: $PropertyDef<'string', 'nullable', 'single'>;
+      processId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,6 +263,12 @@ export interface BpmnProcessDefinition extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Version'
+       */
+      version: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.BpmnProcessDefinition';
     status: 'ACTIVE';

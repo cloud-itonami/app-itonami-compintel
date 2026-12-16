@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace retireRelayHandler {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,22 +47,28 @@ export namespace retireRelayHandler {
       nullable: false;
       type: 'string';
     };
-    isWired: {
-      displayName: 'IsWired';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    protocolVersion: {
-      displayName: 'ProtocolVersion';
+    handlerPath: {
+      displayName: 'HandlerPath';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    relayPath: {
-      displayName: 'RelayPath';
+    isWired: {
+      displayName: 'IsWired';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     requestCount: {
@@ -65,17 +77,17 @@ export namespace retireRelayHandler {
       nullable: true;
       type: 'integer';
     };
-    routerHost: {
-      displayName: 'RouterHost';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    salvagedAt: {
-      displayName: 'SalvagedAt';
+    retiredAt: {
+      displayName: 'RetiredAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    targetRouterUrl: {
+      displayName: 'TargetRouterUrl';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +104,11 @@ export namespace retireRelayHandler {
   };
 
   /**
-   * Mark an MCP relay handler as retired and unconnected, recording the salvage timestamp.
+   * Marks a relay handler as retired and records the retirement timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -105,17 +119,19 @@ export namespace retireRelayHandler {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isWired?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly handlerPath: ActionParam.PrimitiveType<'string'>;
 
-    readonly protocolVersion: ActionParam.PrimitiveType<'string'>;
+    readonly isWired: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly relayPath: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly requestCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly routerHost: ActionParam.PrimitiveType<'string'>;
+    readonly retiredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly salvagedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly targetRouterUrl: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace retireRelayHandler {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark an MCP relay handler as retired and unconnected, recording the salvage timestamp.
+     * Marks a relay handler as retired and records the retirement timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: retireRelayHandler.Params,
@@ -140,30 +156,32 @@ export namespace retireRelayHandler {
 }
 
 /**
- * Mark an MCP relay handler as retired and unconnected, recording the salvage timestamp.
+ * Marks a relay handler as retired and records the retirement timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isWired]
- * @param {ActionParam.PrimitiveType<"string">} protocolVersion
- * @param {ActionParam.PrimitiveType<"string">} relayPath
+ * @param {ActionParam.PrimitiveType<"string">} handlerPath
+ * @param {ActionParam.PrimitiveType<"boolean">} isWired
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} [requestCount]
- * @param {ActionParam.PrimitiveType<"string">} routerHost
- * @param {ActionParam.PrimitiveType<"timestamp">} [salvagedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [retiredAt]
+ * @param {ActionParam.PrimitiveType<"string">} targetRouterUrl
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface retireRelayHandler extends ActionDefinition<retireRelayHandler.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'retireRelayHandler';
-    description: 'Mark an MCP relay handler as retired and unconnected, recording the salvage timestamp.';
+    description: 'Marks a relay handler as retired and records the retirement timestamp.';
     displayName: 'Retire Relay Handler';
     modifiedEntities: {
       McpRelayHandler: {

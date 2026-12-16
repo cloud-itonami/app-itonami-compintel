@@ -2,9 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AppviewArtifact } from './AppviewArtifact.js';
-import type { BpmnProcessDefinition } from './BpmnProcessDefinition.js';
+import type { McpRelayHandler } from './McpRelayHandler.js';
 import type { IsicClassification } from './IsicClassification.js';
-import type { MigrationWave } from './MigrationWave.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,24 +20,25 @@ import type {
 export namespace CompIntelActorEdge {
   export type PropertyKeys =
     | 'actorNsid'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'domainSlug'
+    | 'edgeMode'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'frozenAt'
     | 'governanceStatus'
-    | 'isicRev5Code'
-    | 'isLiveService'
+    | 'hostDomain'
+    | 'isOperational'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'waveNumber';
+    | 'validationDigest';
 
   export interface Links {
-    readonly appviewArtifacts: AppviewArtifact.ObjectSet;
-    readonly bpmnProcesses: BpmnProcessDefinition.ObjectSet;
-    readonly isicClassifications: IsicClassification.ObjectSet;
-    readonly migrationWave: $SingleLinkAccessor<MigrationWave>;
+    readonly classifications: IsicClassification.ObjectSet;
+    readonly hostedArtifacts: AppviewArtifact.ObjectSet;
+    readonly relayHandlers: McpRelayHandler.ObjectSet;
   }
 
   export interface Props {
@@ -51,15 +51,21 @@ export namespace CompIntelActorEdge {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DomainSlug'
+     *   display name: 'EdgeMode'
      */
-    readonly domainSlug: $PropType['string'] | undefined;
+    readonly edgeMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +87,39 @@ export namespace CompIntelActorEdge {
     /**
      *   property status: active
      *
-     *   display name: 'FrozenAt'
-     */
-    readonly frozenAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsicRev5Code'
+     *   display name: 'HostDomain'
      */
-    readonly isicRev5Code: $PropType['string'] | undefined;
+    readonly hostDomain: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsLiveService'
+     *   display name: 'IsOperational'
      */
-    readonly isLiveService: $PropType['boolean'] | undefined;
+    readonly isOperational: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,12 +132,6 @@ export namespace CompIntelActorEdge {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WaveNumber'
-     */
-    readonly waveNumber: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -150,7 +162,7 @@ export interface CompIntelActorEdge extends $ObjectTypeDefinition {
     strictProps: CompIntelActorEdge.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CompIntelActorEdge';
-    description: "The frozen edge artifact representing the competitive intelligence actor's declared state, including its current appview and retired SvelteKit relay.";
+    description: 'The competitive-intelligence actor edge node that receives xrpc requests and routes them via MCP.';
     displayName: 'CompIntel Actor Edge';
     icon: {
       type: 'blueprint';
@@ -159,16 +171,15 @@ export interface CompIntelActorEdge extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appviewArtifacts: $ObjectMetadata.Link<AppviewArtifact, true>;
-      bpmnProcesses: $ObjectMetadata.Link<BpmnProcessDefinition, true>;
-      isicClassifications: $ObjectMetadata.Link<IsicClassification, true>;
-      migrationWave: $ObjectMetadata.Link<MigrationWave, false>;
+      classifications: $ObjectMetadata.Link<IsicClassification, true>;
+      hostedArtifacts: $ObjectMetadata.Link<AppviewArtifact, true>;
+      relayHandlers: $ObjectMetadata.Link<McpRelayHandler, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -183,15 +194,21 @@ export interface CompIntelActorEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DomainSlug'
+       *   display name: 'EdgeMode'
        */
-      domainSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      edgeMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +230,39 @@ export interface CompIntelActorEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FrozenAt'
-       */
-      frozenAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsicRev5Code'
+       *   display name: 'HostDomain'
        */
-      isicRev5Code: $PropertyDef<'string', 'nullable', 'single'>;
+      hostDomain: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsLiveService'
+       *   display name: 'IsOperational'
        */
-      isLiveService: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,12 +275,6 @@ export interface CompIntelActorEdge extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WaveNumber'
-       */
-      waveNumber: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.CompIntelActorEdge';
     status: 'ACTIVE';
