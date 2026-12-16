@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CompIntelActorEdge } from './CompIntelActorEdge.js';
+import type { AppviewArtifact } from './AppviewArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +17,39 @@ import type {
 
 export namespace MigrationWave {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fromStack'
     | 'governanceStatus'
     | 'isComplete'
-    | 'migrationDate'
-    | 'salvagedComponents'
-    | 'toStack'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceStack'
+    | 'targetStack'
     | 'updatedAt'
     | 'validationDigest'
     | 'waveNumber';
 
   export interface Links {
-    readonly coveredActorEdges: CompIntelActorEdge.ObjectSet;
+    readonly trackedArtifact: $SingleLinkAccessor<AppviewArtifact>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +77,6 @@ export namespace MigrationWave {
     /**
      *   property status: active
      *
-     *   display name: 'FromStack'
-     */
-    readonly fromStack: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -81,21 +89,27 @@ export namespace MigrationWave {
     /**
      *   property status: active
      *
-     *   display name: 'MigrationDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly migrationDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SalvagedComponents'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly salvagedComponents: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ToStack'
+     *   display name: 'SourceStack'
      */
-    readonly toStack: $PropType['string'] | undefined;
+    readonly sourceStack: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetStack'
+     */
+    readonly targetStack: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface MigrationWave extends $ObjectTypeDefinition {
     strictProps: MigrationWave.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MigrationWave';
-    description: 'A migration wave record tracking the transition from SvelteKit edge to ClojureScript appview, including retired components.';
+    description: 'A migration wave tracking the transition from one technology stack to another (e.g. SvelteKit to ClojureScript).';
     displayName: 'Migration Wave';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,30 @@ export interface MigrationWave extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredActorEdges: $ObjectMetadata.Link<CompIntelActorEdge, true>;
+      trackedArtifact: $ObjectMetadata.Link<AppviewArtifact, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +218,6 @@ export interface MigrationWave extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FromStack'
-       */
-      fromStack: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,21 +230,27 @@ export interface MigrationWave extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MigrationDate'
+       *   display name: 'OntologyVerificationState'
        */
-      migrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SalvagedComponents'
+       *   display name: 'RepositoryAnchorId'
        */
-      salvagedComponents: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ToStack'
+       *   display name: 'SourceStack'
        */
-      toStack: $PropertyDef<'string', 'nullable', 'single'>;
+      sourceStack: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetStack'
+       */
+      targetStack: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

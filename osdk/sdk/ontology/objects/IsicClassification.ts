@@ -17,37 +17,33 @@ import type {
 
 export namespace IsicClassification {
   export type PropertyKeys =
-    | 'catalogEntryId'
-    | 'classificationCode'
+    | 'canonicalTargetId'
     | 'classificationLabel'
+    | 'confidenceScore'
     | 'createdAt'
-    | 'domainSlug'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isicCode'
     | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'verifiedAt';
 
   export interface Links {
-    readonly actorEdge: $SingleLinkAccessor<CompIntelActorEdge>;
+    readonly classifiedEdge: $SingleLinkAccessor<CompIntelActorEdge>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogEntryId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogEntryId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ClassificationCode'
-     */
-    readonly classificationCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +53,15 @@ export namespace IsicClassification {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'ConfidenceScore'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly confidenceScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DomainSlug'
+     *   display name: 'CreatedAt'
      */
-    readonly domainSlug: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -93,9 +89,27 @@ export namespace IsicClassification {
     /**
      *   property status: active
      *
+     *   display name: 'IsicCode'
+     */
+    readonly isicCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IsVerified'
      */
     readonly isVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface IsicClassification extends $ObjectTypeDefinition {
     strictProps: IsicClassification.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IsicClassification';
-    description: 'An ISIC Rev.5 industry classification record used to categorize the compintel actor within the registry catalog.';
+    description: 'An ISIC Rev.5 industry classification assigned to a blueprint or actor.';
     displayName: 'ISIC Classification';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface IsicClassification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actorEdge: $ObjectMetadata.Link<CompIntelActorEdge, false>;
+      classifiedEdge: $ObjectMetadata.Link<CompIntelActorEdge, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +182,9 @@ export interface IsicClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogEntryId'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogEntryId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ClassificationCode'
-       */
-      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +194,15 @@ export interface IsicClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'ConfidenceScore'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DomainSlug'
+       *   display name: 'CreatedAt'
        */
-      domainSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,9 +230,27 @@ export interface IsicClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsicCode'
+       */
+      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IsVerified'
        */
       isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

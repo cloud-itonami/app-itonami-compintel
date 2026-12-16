@@ -23,17 +23,17 @@ export namespace deactivateAppviewArtifact {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    deploymentTarget: {
-      displayName: 'DeploymentTarget';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,22 +59,34 @@ export namespace deactivateAppviewArtifact {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isStatic: {
+      displayName: 'IsStatic';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    lastModified: {
-      displayName: 'LastModified';
+    lastDeployedAt: {
+      displayName: 'LastDeployedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    sourceEntryPath: {
-      displayName: 'SourceEntryPath';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    salvagePath: {
+      displayName: 'SalvagePath';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,16 +104,16 @@ export namespace deactivateAppviewArtifact {
   };
 
   /**
-   * Deactivate an appview artifact when it is no longer wired into the runtime, recording the deactivation.
+   * Sets the artifact to non-operational and records the deactivation.
    */
   export interface Params {
     readonly artifactId: ActionParam.PrimitiveType<'string'>;
 
     readonly buildToolchain: ActionParam.PrimitiveType<'string'>;
 
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly deploymentTarget?: ActionParam.PrimitiveType<'string'> | null;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -111,11 +123,15 @@ export namespace deactivateAppviewArtifact {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isStatic: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastModified?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastDeployedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly sourceEntryPath: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly salvagePath?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace deactivateAppviewArtifact {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Deactivate an appview artifact when it is no longer wired into the runtime, recording the deactivation.
+     * Sets the artifact to non-operational and records the deactivation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deactivateAppviewArtifact.Params,
@@ -140,7 +156,7 @@ export namespace deactivateAppviewArtifact {
 }
 
 /**
- * Deactivate an appview artifact when it is no longer wired into the runtime, recording the deactivation.
+ * Sets the artifact to non-operational and records the deactivation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -148,22 +164,24 @@ export namespace deactivateAppviewArtifact {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} artifactId
  * @param {ActionParam.PrimitiveType<"string">} buildToolchain
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [deploymentTarget]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModified]
- * @param {ActionParam.PrimitiveType<"string">} sourceEntryPath
+ * @param {ActionParam.PrimitiveType<"boolean">} isStatic
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastDeployedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [salvagePath]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deactivateAppviewArtifact extends ActionDefinition<deactivateAppviewArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deactivateAppviewArtifact';
-    description: 'Deactivate an appview artifact when it is no longer wired into the runtime, recording the deactivation.';
+    description: 'Sets the artifact to non-operational and records the deactivation.';
     displayName: 'Deactivate Appview Artifact';
     modifiedEntities: {
       AppviewArtifact: {

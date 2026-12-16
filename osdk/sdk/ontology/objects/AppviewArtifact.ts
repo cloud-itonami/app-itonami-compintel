@@ -2,7 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CompIntelActorEdge } from './CompIntelActorEdge.js';
-import type { McpRelayHandler } from './McpRelayHandler.js';
+import type { BpmnProcessDefinition } from './BpmnProcessDefinition.js';
+import type { MigrationWave } from './MigrationWave.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,21 +23,26 @@ export namespace AppviewArtifact {
   export type PropertyKeys =
     | 'artifactId'
     | 'buildToolchain'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deploymentTarget'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastModified'
-    | 'sourceEntryPath'
+    | 'isStatic'
+    | 'lastDeployedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'salvagePath'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly actorEdge: $SingleLinkAccessor<CompIntelActorEdge>;
-    readonly relayHandlers: McpRelayHandler.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly governingProcesses: BpmnProcessDefinition.ObjectSet;
+    readonly hostingEdge: $SingleLinkAccessor<CompIntelActorEdge>;
+    readonly migrationWaves: MigrationWave.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -53,15 +61,15 @@ export namespace AppviewArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DeploymentTarget'
+     *   display name: 'CreatedAt'
      */
-    readonly deploymentTarget: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -89,21 +97,33 @@ export namespace AppviewArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsStatic'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isStatic: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'LastDeployedAt'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly lastDeployedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceEntryPath'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceEntryPath: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SalvagePath'
+     */
+    readonly salvagePath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +166,7 @@ export interface AppviewArtifact extends $ObjectTypeDefinition {
     strictProps: AppviewArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AppviewArtifact';
-    description: 'A static appview artifact within the compintel repository, tracking its build toolchain, source entry points, and deployment target.';
+    description: 'A static appview artifact (ClojureScript or SvelteKit) deployed as a Cloudflare Worker for the compintel actor edge.';
     displayName: 'Appview Artifact';
     icon: {
       type: 'blueprint';
@@ -155,14 +175,17 @@ export interface AppviewArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actorEdge: $ObjectMetadata.Link<CompIntelActorEdge, false>;
-      relayHandlers: $ObjectMetadata.Link<McpRelayHandler, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      governingProcesses: $ObjectMetadata.Link<BpmnProcessDefinition, true>;
+      hostingEdge: $ObjectMetadata.Link<CompIntelActorEdge, false>;
+      migrationWaves: $ObjectMetadata.Link<MigrationWave, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -183,15 +206,15 @@ export interface AppviewArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DeploymentTarget'
+       *   display name: 'CreatedAt'
        */
-      deploymentTarget: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +242,33 @@ export interface AppviewArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsStatic'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isStatic: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'LastDeployedAt'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastDeployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceEntryPath'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceEntryPath: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SalvagePath'
+       */
+      salvagePath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
